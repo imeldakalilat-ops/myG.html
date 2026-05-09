@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ma Grossesse">
+<meta name="theme-color" content="#1D9E75">
+<title>Ma Grossesse — Imelda</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-dark: #04342C;
+  --green-mid: #085041;
+  --green: #1D9E75;
+  --green-light: #5DCAA5;
+  --green-pale: #E1F5EE;
+  --amber: #EF9F27;
+  --amber-pale: #FAEEDA;
+  --coral: #D85A30;
+  --coral-pale: #FAECE7;
+  --blue: #185FA5;
+  --blue-pale: #E6F1FB;
+  --red: #A32D2D;
+  --red-pale: #FCEBEB;
+  --text: #1a1a1a;
+  --text-muted: #6b7280;
+  --border: rgba(0,0,0,0.08);
+  --bg: #f8faf9;
+  --white: #ffffff;
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  max-width: 430px;
+  margin: 0 auto;
+  padding-bottom: 80px;
+}
+
+/* Header */
+.hero {
+  background: linear-gradient(160deg, #04342C 0%, #085041 50%, #1D9E75 100%);
+  padding: 48px 24px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; left: -20px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+
+.hero-greeting {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: white;
+  margin-bottom: 2px;
+}
+
+.hero-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 24px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.hero-stat {
+  background: rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+  padding: 12px 10px;
+  text-align: center;
+  border: 0.5px solid rgba(255,255,255,0.15);
+}
+
+.hero-stat-val {
+  font-size: 20px;
+  font-weight: 500;
+  color: white;
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Progress */
+.progress-section {
+  padding: 20px 24px 0;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  height: 6px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1D9E75, #5DCAA5);
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+
+/* Nav */
+.nav {
+  display: flex;
+  gap: 8px;
+  padding: 20px 24px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-btn.active {
+  background: var(--green-dark);
+  color: white;
+  border-color: var(--green-dark);
+}
+
+/* Sections */
+.content {
+  padding: 20px 24px;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* Cards */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 0.5px solid var(--border);
+  padding: 20px;
+  margin-bottom: 14px;
+}
+
+.card-label {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+/* Baby card */
+.baby-card {
+  background: linear-gradient(135deg, var(--green-pale) 0%, #f0faf6 100%);
+  border-color: rgba(29,158,117,0.2);
+}
+
+.baby-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.baby-emoji {
+  width: 64px;
+  height: 64px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  flex-shrink: 0;
+}
+
+.baby-info-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--green-dark);
+}
+
+.baby-info-sub {
+  font-size: 13px;
+  color: var(--green-mid);
+  margin-top: 2px;
+}
+
+.baby-desc {
+  font-size: 14px;
+  color: var(--green-mid);
+  line-height: 1.6;
+  padding-top: 14px;
+  border-top: 1px solid rgba(29,158,117,0.15);
+}
+
+/* Symptom pills */
+.symptom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.symptom-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.symptom-ok {
+  background: var(--green-pale);
+  color: var(--green-dark);
+}
+
+.symptom-warn {
+  background: var(--red-pale);
+  color: var(--red);
+}
+
+.symptom-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-ok { background: var(--green); }
+.dot-warn { background: var(--red); }
+
+/* Tip */
+.tip-card {
+  background: var(--amber-pale);
+  border-color: rgba(239,159,39,0.3);
+}
+
+.tip-icon {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.tip-text {
+  font-size: 14px;
+  color: #633806;
+  line-height: 1.6;
+}
+
+/* hCG tracking */
+.hcg-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.hcg-item:last-child { border-bottom: none; }
+
+.hcg-dot-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding-top: 4px;
+}
+
+.hcg-circle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hcg-line-v {
+  width: 1.5px;
+  height: 24px;
+  background: var(--border);
+  margin-top: 4px;
+}
+
+.hcg-real { background: var(--green); }
+.hcg-expected { background: #B5D4F4; }
+
+.hcg-content { flex: 1; }
+
+.hcg-date {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.hcg-value {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.hcg-badge {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-left: 6px;
+  font-weight: 500;
+}
+
+.badge-real { background: var(--green-pale); color: var(--green-mid); }
+.badge-exp { background: var(--blue-pale); color: var(--blue); }
+
+.hcg-highlight {
+  margin-top: 14px;
+  background: var(--green-pale);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--green-mid);
+  font-weight: 500;
+}
+
+/* RDV */
+.rdv-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.rdv-item:last-child { border-bottom: none; }
+
+.rdv-date-box {
+  width: 48px;
+  height: 52px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 0.5px solid var(--border);
+}
+
+.rdv-day { font-size: 20px; font-weight: 500; line-height: 1; }
+.rdv-month { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+
+.rdv-content { flex: 1; }
+.rdv-title { font-size: 14px; font-weight: 500; }
+.rdv-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+.rdv-urgent .rdv-day { color: var(--coral); }
+.rdv-key .rdv-day { color: var(--green); }
+
+.rdv-tag {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.tag-urgent { background: var(--coral-pale); color: var(--coral); }
+.tag-key { background: var(--green-pale); color: var(--green-mid); }
+
+/* Meds */
+.med-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  border: 0.5px solid var(--border);
+}
+
+.med-name { font-size: 14px; font-weight: 500; }
+.med-dose { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+.med-tag {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* Bottom nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  background: var(--white);
+  border-top: 0.5px solid var(--border);
+  display: flex;
+  padding: 8px 0 16px;
+}
+
+.bottom-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.bottom-icon { font-size: 22px; }
+.bottom-label { font-size: 10px; font-weight: 500; color: var(--text-muted); }
+.bottom-btn.active .bottom-label { color: var(--green); }
+.bottom-btn.active .bottom-icon { filter: none; }
+
+.dot-active {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--green);
+  margin-top: -2px;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-greeting">Ma grossesse</div>
+  <div class="hero-name">Imelda Kalilath</div>
+  <div class="hero-sub">DDR : 7 avril 2026 · Terme : 12 janvier 2027</div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-val" id="saStat">—</div>
+      <div class="hero-stat-label">Semaines SA</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val" id="joursStat">—</div>
+      <div class="hero-stat-label">Jours restants</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val" id="trimStat">—</div>
+      <div class="hero-stat-label">Trimestre</div>
+    </div>
+  </div>
+</div>
+
+<div class="progress-section">
+  <div class="progress-header">
+    <span>Semaine 1</span>
+    <span id="progressPct">—</span>
+    <span>Semaine 41</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressBar" style="width:0%"></div>
+  </div>
+</div>
+
+<div class="content">
+
+<div class="section active" id="sec-today">
+
+  <div class="card baby-card">
+    <div class="baby-header">
+      <div class="baby-emoji" id="babyEmoji">🫘</div>
+      <div>
+        <div class="baby-info-title" id="babySA">—</div>
+        <div class="baby-info-sub" id="babySize">—</div>
+      </div>
+    </div>
+    <div class="baby-desc" id="babyDesc">—</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Symptômes normaux cette semaine</div>
+    <div class="symptom-list" id="sympOk"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label" style="color:var(--red);">Signes d'alarme — consulter immédiatement</div>
+    <div class="symptom-list" id="sympWarn"></div>
+  </div>
+
+  <div class="card tip-card">
+    <div class="tip-icon">💡</div>
+    <div class="card-label">Conseil du jour</div>
+    <div class="tip-text" id="tipText">—</div>
+  </div>
+
+</div>
+
+<div class="section" id="sec-hcg">
+  <div class="card">
+    <div class="card-label">Suivi beta hCG</div>
+    <div class="hcg-item">
+      <div class="hcg-dot-wrap">
+        <div class="hcg-circle hcg-real"></div>
+        <div class="hcg-line-v"></div>
+      </div>
+      <div class="hcg-content">
+        <div class="hcg-date">5 mai 2026 — 4 SA</div>
+        <div class="hcg-value">154 mUI/mL <span class="hcg-badge badge-real">Réel ✓</span></div>
+      </div>
+    </div>
+    <div class="hcg-item">
+      <div class="hcg-dot-wrap">
+        <div class="hcg-circle hcg-real"></div>
+        <div class="hcg-line-v"></div>
+      </div>
+      <div class="hcg-content">
+        <div class="hcg-date">8 mai 2026 — 4 SA + 4j</div>
+        <div class="hcg-value">848.6 mUI/mL <span class="hcg-badge badge-real">Réel ✓ — x5.5</span></div>
+      </div>
+    </div>
+    <div class="hcg-item">
+      <div class="hcg-dot-wrap">
+        <div class="hcg-circle hcg-expected"></div>
+        <div class="hcg-line-v"></div>
+      </div>
+      <div class="hcg-content">
+        <div class="hcg-date">10-11 mai — 5 SA</div>
+        <div class="hcg-value">1 700+ mUI/mL <span class="hcg-badge badge-exp">Attendu</span></div>
+      </div>
+    </div>
+    <div class="hcg-item">
+      <div class="hcg-dot-wrap">
+        <div class="hcg-circle hcg-expected"></div>
+        <div class="hcg-line-v"></div>
+      </div>
+      <div class="hcg-content">
+        <div class="hcg-date">19 mai — 6 SA</div>
+        <div class="hcg-value">7 650 — 229 000 <span class="hcg-badge badge-exp">Attendu</span></div>
+      </div>
+    </div>
+    <div class="hcg-item">
+      <div class="hcg-dot-wrap">
+        <div class="hcg-circle hcg-expected"></div>
+      </div>
+      <div class="hcg-content">
+        <div class="hcg-date">À partir de 10 SA</div>
+        <div class="hcg-value">Baisse progressive <span class="hcg-badge badge-exp">Normal</span></div>
+      </div>
+    </div>
+    <div class="hcg-highlight">154 → 848.6 en 72h = ×5.5 — Excellente évolution ✓</div>
+  </div>
+</div>
+
+<div class="section" id="sec-rdv">
+  <div class="card">
+    <div class="card-label">Prochains rendez-vous</div>
+    <div class="rdv-item rdv-urgent">
+      <div class="rdv-date-box">
+        <div class="rdv-day">10</div>
+        <div class="rdv-month">mai</div>
+      </div>
+      <div class="rdv-content">
+        <div class="rdv-title">Beta hCG contrôle</div>
+        <div class="rdv-sub">Confirmer doublement — attendu 1 700+</div>
+      </div>
+      <div class="rdv-tag tag-urgent">Urgent</div>
+    </div>
+    <div class="rdv-item rdv-urgent">
+      <div class="rdv-date-box">
+        <div class="rdv-day">14</div>
+        <div class="rdv-month">mai</div>
+      </div>
+      <div class="rdv-content">
+        <div class="rdv-title">Écho de localisation</div>
+        <div class="rdv-sub">Sac gestationnel visible — 5 SA</div>
+      </div>
+      <div class="rdv-tag tag-urgent">Urgent</div>
+    </div>
+    <div class="rdv-item rdv-key">
+      <div class="rdv-date-box">
+        <div class="rdv-day">19</div>
+        <div class="rdv-month">mai</div>
+      </div>
+      <div class="rdv-content">
+        <div class="rdv-title">Premier battement cardiaque 💓</div>
+        <div class="rdv-sub">Échographie 6 SA</div>
+      </div>
+      <div class="rdv-tag tag-key">Clé</div>
+    </div>
+    <div class="rdv-item rdv-key">
+      <div class="rdv-date-box">
+        <div class="rdv-day">30</div>
+        <div class="rdv-month">juin</div>
+      </div>
+      <div class="rdv-content">
+        <div class="rdv-title">Clarté nucale 🌟</div>
+        <div class="rdv-sub">Échographie 12 SA — dépistage trisomie</div>
+      </div>
+      <div class="rdv-tag tag-key">Clé</div>
+    </div>
+    <div class="rdv-item">
+      <div class="rdv-date-box">
+        <div class="rdv-day">12</div>
+        <div class="rdv-month">jan</div>
+      </div>
+      <div class="rdv-content">
+        <div class="rdv-title">Terme estimé 👶</div>
+        <div class="rdv-sub">12 janvier 2027</div>
+      </div>
+      <div class="rdv-tag" style="background:#E1F5EE;color:#085041;">Terme</div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="sec-meds">
+  <div class="card">
+    <div class="card-label">Médicaments en cours</div>
+    <div class="med-item" style="background:#E1F5EE;">
+      <div>
+        <div class="med-name" style="color:#085041;">Femigeston 400mg</div>
+        <div class="med-dose">Voie vaginale — soir</div>
+      </div>
+      <div class="med-tag" style="background:#1D9E75;color:white;">Jusqu'à 12 SA</div>
+    </div>
+    <div class="med-item" style="background:#E1F5EE;">
+      <div>
+        <div class="med-name" style="color:#085041;">Vivagest</div>
+        <div class="med-dose">Selon prescription</div>
+      </div>
+      <div class="med-tag" style="background:#1D9E75;color:white;">En cours</div>
+    </div>
+    <div class="med-item" style="background:#E6F1FB;">
+      <div>
+        <div class="med-name" style="color:#0C447C;">Acfol</div>
+        <div class="med-dose">Acide folique — chaque jour</div>
+      </div>
+      <div class="med-tag" style="background:#185FA5;color:white;">T1 complet</div>
+    </div>
+    <div class="med-item" style="background:#E6F1FB;">
+      <div>
+        <div class="med-name" style="color:#0C447C;">Progynance</div>
+        <div class="med-dose">Oméga 3 + vitamines</div>
+      </div>
+      <div class="med-tag" style="background:#185FA5;color:white;">T1 complet</div>
+    </div>
+    <div class="med-item" style="background:#FAEEDA;">
+      <div>
+        <div class="med-name" style="color:#633806;">Zaditen</div>
+        <div class="med-dose">Anti-inflammatoire</div>
+      </div>
+      <div class="med-tag" style="background:#EF9F27;color:white;">Selon médecin</div>
+    </div>
+    <div class="med-item" style="background:#FAEEDA;">
+      <div>
+        <div class="med-name" style="color:#633806;">Spamossyl suppo</div>
+        <div class="med-dose">Antispasmodique</div>
+      </div>
+      <div class="med-tag" style="background:#EF9F27;color:white;">Si douleurs</div>
+    </div>
+    <div class="med-item" style="background:#FAEEDA;">
+      <div>
+        <div class="med-name" style="color:#633806;">Panadol</div>
+        <div class="med-dose">Seul antidouleur autorisé</div>
+      </div>
+      <div class="med-tag" style="background:#EF9F27;color:white;">Si besoin</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="bottom-nav">
+  <div class="bottom-btn active" onclick="showSec('today', this)">
+    <div class="bottom-icon">🌱</div>
+    <div class="bottom-label">Aujourd'hui</div>
+    <div class="dot-active" id="dot-today"></div>
+  </div>
+  <div class="bottom-btn" onclick="showSec('hcg', this)">
+    <div class="bottom-icon">🔬</div>
+    <div class="bottom-label">hCG</div>
+    <div class="dot-active" id="dot-hcg" style="opacity:0"></div>
+  </div>
+  <div class="bottom-btn" onclick="showSec('rdv', this)">
+    <div class="bottom-icon">📅</div>
+    <div class="bottom-label">Rendez-vous</div>
+    <div class="dot-active" id="dot-rdv" style="opacity:0"></div>
+  </div>
+  <div class="bottom-btn" onclick="showSec('meds', this)">
+    <div class="bottom-icon">💊</div>
+    <div class="bottom-label">Médocs</div>
+    <div class="dot-active" id="dot-meds" style="opacity:0"></div>
+  </div>
+</div>
+
+<script>
+const DDR = new Date('2026-04-07');
+const TERME = new Date('2027-01-12');
+const TODAY = new Date();
+
+const diffDays = Math.floor((TODAY - DDR) / 86400000);
+const sa = Math.floor(diffDays / 7);
+const saDay = diffDays % 7;
+const joursRestants = Math.floor((TERME - TODAY) / 86400000);
+const pct = Math.min(100, Math.round((diffDays / 287) * 100));
+const trim = sa < 14 ? '1er' : sa < 28 ? '2ème' : '3ème';
+
+document.getElementById('saStat').textContent = sa + '+' + saDay;
+document.getElementById('joursStat').textContent = Math.max(0, joursRestants);
+document.getElementById('trimStat').textContent = trim;
+document.getElementById('progressPct').textContent = pct + '%';
+document.getElementById('progressBar').style.width = pct + '%';
+
+const data = {
+  4:  { e:'🫘', size:'Taille d\'un pavot', desc:'L\'embryon vient de s\'implanter dans l\'utérus. Le hCG commence à être produit. Ton corps travaille en silence pour toi.', ok:['Fatigue légère','Pertes blanches','Tiraillements utérus','Seins légèrement sensibles'], warn:['Douleur intense côté gauche','Saignement rouge abondant','Vertiges ou malaise','Douleur épaule droite'], tip:'Continue Femigeston + Acfol chaque soir sans exception. Prochain beta hCG le 10 mai — confirmer le doublement.' },
+  5:  { e:'🌾', size:'Taille d\'un grain de riz', desc:'Le sac gestationnel devient visible à l\'échographie. Le cœur de ton bébé est en formation.', ok:['Nausées légères le matin','Fatigue','Seins sensibles','Envies fréquentes d\'uriner'], warn:['Saignement rouge','Douleur intense','Fièvre au-dessus de 38°'], tip:'Écho de localisation cette semaine pour confirmer que la grossesse est bien dans l\'utérus. Appelle le médecin dès l\'ouverture.' },
+  6:  { e:'🫐', size:'Taille d\'une lentille (~6mm)', desc:'Le battement cardiaque est visible à l\'échographie. C\'est le moment le plus émouvant du premier trimestre.', ok:['Nausées qui s\'installent','Fatigue écrasante','Odorat très développé','Sautes d\'humeur normales'], warn:['Saignement','Fièvre','Disparition brutale de tous les symptômes'], tip:'Écho le 19 mai — tu vas entendre le cœur de ton bébé pour la première fois. Prépare ton partenaire.' },
+  7:  { e:'🫐', size:'Taille d\'une myrtille (~13mm)', desc:'Les membres commencent à se former. Le cerveau se développe à une vitesse incroyable.', ok:['Nausées intenses','Vomissements possibles','Reflux gastrique','Constipation'], warn:['Vomissements incoercibles sans pouvoir s\'hydrater','Saignement abondant','Douleur intense'], tip:'Mange en petites quantités fréquentes. Le gingembre frais peut aider pour les nausées.' },
+  8:  { e:'🍓', size:'Taille d\'une framboise (~18mm)', desc:'Les doigts se forment. Le bébé commence à bouger mais tu ne le sens pas encore.', ok:['Fatigue maximale','Nausées au pic','Seins très lourds','Vertiges possibles'], warn:['Saignement abondant','Douleur intense','Fièvre'], tip:'N\'arrête jamais le Femigeston sans avis médical — continue jusqu\'à 12 SA minimum.' },
+  9:  { e:'🫒', size:'Taille d\'une olive (~23mm)', desc:'Les organes principaux sont tous en formation. Ton bébé ressemble déjà à un petit humain.', ok:['Nausées au pic','Ventre légèrement gonflé','Saignements des gencives','Fatigue encore présente'], warn:['Disparition brutale des symptômes','Saignement','Douleur pelvienne intense'], tip:'Prends rendez-vous pour l\'écho clarté nucale à 12 SA — ce sera fin juin.' },
+  10: { e:'🍑', size:'Taille d\'une datte (~31mm)', desc:'Ton bébé devient officiellement un fœtus ! Tous les organes essentiels sont formés.', ok:['Nausées qui commencent à diminuer','Fatigue encore présente','Ventre qui s\'arrondit'], warn:['Fièvre','Saignement','Douleur intense'], tip:'Le deuxième trimestre approche — l\'énergie va revenir bientôt. Tiens bon !' },
+  11: { e:'🍋', size:'Taille d\'une figue (~41mm)', desc:'Ton bébé peut maintenant ouvrir et fermer ses poings. Ses traits se précisent.', ok:['Nausées qui diminuent','Énergie qui revient','Peau qui change'], warn:['Perte de liquide','Saignement','Fièvre'], tip:'Presque au bout du premier trimestre — tu y es presque ! Chaque jour compte.' },
+  12: { e:'🍑', size:'Taille d\'une prune (~53mm)', desc:'Le bébé a des réflexes. Ses doigts s\'ouvrent et se ferment. Il ressemble à un bébé en miniature.', ok:['Nausées qui partent','Énergie meilleure','Ventre visible','Appétit qui revient'], warn:['Saignement','Fièvre','Douleur intense'], tip:'Écho clarté nucale le 30 juin — première belle image de ton bébé bien formé.' },
+  13: { e:'🥝', size:'Taille d\'un kiwi (~74mm)', desc:'Le bébé peut sucer son pouce. Ses empreintes digitales se forment. Il est unique.', ok:['Nausées disparues','Énergie revenue','Appétit de retour','Baby bump visible'], warn:['Saignement','Douleur','Fièvre'], tip:'Félicitations — tu approches de la fin du premier trimestre. Bientôt le deuxième !' },
+  14: { e:'🍋', size:'Taille d\'un citron (~87mm)', desc:'FIN DU PREMIER TRIMESTRE ! Le risque de fausse couche tombe à moins de 1%. Tu l\'as fait !', ok:['Énergie revenue','Nausées disparues','Appétit normal','Baby bump joli'], warn:['Saignement','Douleur intense','Fièvre'], tip:'Bienvenue dans le deuxième trimestre — le plus beau ! Profite de chaque instant.' }
+};
+
+const w = data[sa] || data[4];
+document.getElementById('babyEmoji').textContent = w.e;
+document.getElementById('babySA').textContent = sa + ' SA + ' + saDay + ' jours';
+document.getElementById('babySize').textContent = w.size;
+document.getElementById('babyDesc').textContent = w.desc;
+document.getElementById('tipText').textContent = w.tip;
+
+const okEl = document.getElementById('sympOk');
+w.ok.forEach(s => {
+  okEl.innerHTML += `<div class="symptom-item symptom-ok"><div class="symptom-dot dot-ok"></div>${s}</div>`;
+});
+
+const warnEl = document.getElementById('sympWarn');
+w.warn.forEach(s => {
+  warnEl.innerHTML += `<div class="symptom-item symptom-warn"><div class="symptom-dot dot-warn"></div>${s}</div>`;
+});
+
+function showSec(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.bottom-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.dot-active').forEach(d => d.style.opacity = '0');
+  document.getElementById('sec-' + name).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('dot-' + name).style.opacity = '1';
+}
+</script>
+</body>
+</html>
